@@ -1,0 +1,76 @@
+﻿@model EAllStoreMVC.Models.IndexViewModel
+
+@if (Model.Products != null && Model.Products.Any())
+{
+    <div class="row">
+        @foreach (var product in Model.Products)
+        {
+            var imageUrl = string.IsNullOrEmpty(product.Pimage)
+            ? "/AllImages/no-image.png"
+            : $"/AllImages/{product.Pimage}";
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
+                <div class="card h-100 shadow-sm border-0 product-card @(Model.CartQuantities != null
+                                 && Model.CartQuantities.ContainsKey(product.ProductId)
+                                 && Model.CartQuantities[product.ProductId] > 0 ? "in-cart" : "")"
+                                                            data-product-id="@product.ProductId">
+                                         <a href="@Url.Action("Details", "ProductDetails", new { id = product.ProductId })">
+              <img class="card-img-top product-img p-2" src="@imageUrl" alt="@product.Pname" style="height: 150px; object-fit: contain;" loading="lazy" />
+
+                                                                                          </a>
+                                                                                                <div class="card-body text-center p-2">
+                                                                                                    <h6 class="card-title text-truncate" title="@product.Pname">@product.Pname</h6>
+
+                        <div class="d-flex justify-content-center align-items-center gap-2 mb-2">
+                            <span class="text-muted text-decoration-line-through small" data-price="@product.Pprice">
+                                @(product.Pprice.HasValue ? $"${product.Pprice.Value:0.00}" : "")
+                            </span>
+                            <span class="text-success fw-bold">
+                                $@product.DiscountedPrice.ToString("0.00")
+                            </span>
+                        </div>
+
+                        <a href="@Url.Action("Details", "ProductDetails", new { id = product.ProductId })"
+                           class="btn btn-sm btn-outline-primary mb-2">
+                            View
+                        </a>
+
+                        <form class="qty-form" method="post" onsubmit="return false;">
+                            <div class="d-flex justify-content-center align-items-center gap-2">
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-secondary btn-qty-change"
+                                        data-product-id="@product.ProductId" data-change="-1"
+                                        aria-label="Decrease quantity for @product.Pname">
+                                    −
+                                </button>
+
+                                <span id="qty-@product.ProductId"
+                                      class="qty-display"
+                                      data-pid="@product.ProductId"
+                                      aria-live="polite" aria-atomic="true">
+                                    @(Model.CartQuantities != null && Model.CartQuantities.ContainsKey(product.ProductId)
+                                                                ? Model.CartQuantities[product.ProductId]
+                                                                : 0)
+                        </span>
+
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-success btn-qty-change"
+                                        data-product-id="@product.ProductId" data-change="1"
+                                        aria-label="Increase quantity for @product.Pname">
+                                    +
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        }
+    </div>
+}
+else
+{
+    <div class="text-center mt-4">
+        <h5>No products found matching your search.</h5>
+    </div>
+}

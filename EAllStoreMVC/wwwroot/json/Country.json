@@ -1,0 +1,1431 @@
+[
+  {
+    "countryName": "Select Country",
+    "countryCode": "+000",
+    "phoneLength": 1000,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Afghanistan",
+    "countryCode": "+93",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Albania",
+    "countryCode": "+355",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Algeria",
+    "countryCode": "+213",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Andorra",
+    "countryCode": "+376",
+    "phoneLength": 6,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Angola",
+    "countryCode": "+244",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Antigua and Barbuda",
+    "countryCode": "+1-268",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Argentina",
+    "countryCode": "+54",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Armenia",
+    "countryCode": "+374",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Australia",
+    "countryCode": "+61",
+    "phoneLength": 9,
+    "zipFormat": "####"
+  },
+  {
+    "countryName": "Austria",
+    "countryCode": "+43",
+    "phoneLength": 10,
+    "zipFormat": "####"
+  },
+  {
+    "countryName": "Azerbaijan",
+    "countryCode": "+994",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Bahamas",
+    "countryCode": "+1-242",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Bahrain",
+    "countryCode": "+973",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Bangladesh",
+    "countryCode": "+880",
+    "phoneLength": 10,
+    "zipFormat": "####"
+  },
+  {
+    "countryName": "Barbados",
+    "countryCode": "+1-246",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Belarus",
+    "countryCode": "+375",
+    "phoneLength": 9,
+    "zipFormat": "######"
+  },
+  {
+    "countryName": "Belgium",
+    "countryCode": "+32",
+    "phoneLength": 9,
+    "zipFormat": "####"
+  },
+  {
+    "countryName": "Belize",
+    "countryCode": "+501",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Benin",
+    "countryCode": "+229",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Bhutan",
+    "countryCode": "+975",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Bolivia",
+    "countryCode": "+591",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Bosnia and Herzegovina",
+    "countryCode": "+387",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Botswana",
+    "countryCode": "+267",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Brazil",
+    "countryCode": "+55",
+    "phoneLength": 10,
+    "zipFormat": "#####-###"
+  },
+  {
+    "countryName": "Brunei",
+    "countryCode": "+673",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Bulgaria",
+    "countryCode": "+359",
+    "phoneLength": 9,
+    "zipFormat": "####"
+  },
+  {
+    "countryName": "Burkina Faso",
+    "countryCode": "+226",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Burundi",
+    "countryCode": "+257",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Cabo Verde",
+    "countryCode": "+238",
+    "phoneLength": 7,
+    "zipFormat": "####"
+  },
+  {
+    "countryName": "Cambodia",
+    "countryCode": "+855",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Cameroon",
+    "countryCode": "+237",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Canada",
+    "countryCode": "+1",
+    "phoneLength": 10,
+    "zipFormat": "A#A #A#"
+  },
+  {
+    "countryName": "Central African Republic",
+    "countryCode": "+236",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Chad",
+    "countryCode": "+235",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Chile",
+    "countryCode": "+56",
+    "phoneLength": 9,
+    "zipFormat": "#######"
+  },
+  {
+    "countryName": "China",
+    "countryCode": "+86",
+    "phoneLength": 11,
+    "zipFormat": "######"
+  },
+  {
+    "countryName": "Colombia",
+    "countryCode": "+57",
+    "phoneLength": 10,
+    "zipFormat": "######"
+  },
+  {
+    "countryName": "Comoros",
+    "countryCode": "+269",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Congo, Democratic Republic of the",
+    "countryCode": "+243",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Congo, Republic of the",
+    "countryCode": "+242",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Costa Rica",
+    "countryCode": "+506",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Côte d'Ivoire",
+    "countryCode": "+225",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Croatia",
+    "countryCode": "+385",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Cuba",
+    "countryCode": "+53",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Cyprus",
+    "countryCode": "+357",
+    "phoneLength": 8,
+    "zipFormat": "####"
+  },
+  {
+    "countryName": "Czech Republic",
+    "countryCode": "+420",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Denmark",
+    "countryCode": "+45",
+    "phoneLength": 8,
+    "zipFormat": "####"
+  },
+  {
+    "countryName": "Djibouti",
+    "countryCode": "+253",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Dominica",
+    "countryCode": "+1-767",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Dominican Republic",
+    "countryCode": "+1-809",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Ecuador",
+    "countryCode": "+593",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Egypt",
+    "countryCode": "+20",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "El Salvador",
+    "countryCode": "+503",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Equatorial Guinea",
+    "countryCode": "+240",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Eritrea",
+    "countryCode": "+291",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Estonia",
+    "countryCode": "+372",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Eswatini",
+    "countryCode": "+268",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Ethiopia",
+    "countryCode": "+251",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Fiji",
+    "countryCode": "+679",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Finland",
+    "countryCode": "+358",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "France",
+    "countryCode": "+33",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Gabon",
+    "countryCode": "+241",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Gambia",
+    "countryCode": "+220",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Georgia",
+    "countryCode": "+995",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Germany",
+    "countryCode": "+49",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Ghana",
+    "countryCode": "+233",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Greece",
+    "countryCode": "+30",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Grenada",
+    "countryCode": "+1-473",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Guatemala",
+    "countryCode": "+502",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Guinea",
+    "countryCode": "+224",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Guinea-Bissau",
+    "countryCode": "+245",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Guyana",
+    "countryCode": "+592",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Haiti",
+    "countryCode": "+509",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Honduras",
+    "countryCode": "+504",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Hungary",
+    "countryCode": "+36",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Iceland",
+    "countryCode": "+354",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "India",
+    "countryCode": "+91",
+    "phoneLength": 10,
+    "zipFormat": "######"
+  },
+  {
+    "countryName": "Indonesia",
+    "countryCode": "+62",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Iran",
+    "countryCode": "+98",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Iraq",
+    "countryCode": "+964",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Ireland",
+    "countryCode": "+353",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Israel",
+    "countryCode": "+972",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Italy",
+    "countryCode": "+39",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Jamaica",
+    "countryCode": "+1-876",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Japan",
+    "countryCode": "+81",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Jordan",
+    "countryCode": "+962",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Kazakhstan",
+    "countryCode": "+7",
+    "phoneLength": 10,
+    "zipFormat": "######"
+  },
+  {
+    "countryName": "Kenya",
+    "countryCode": "+254",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Kiribati",
+    "countryCode": "+686",
+    "phoneLength": 5,
+    "zipFormat": "#####"
+  },
+
+  {
+    "countryName": "Kuwait",
+    "countryCode": "+965",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Kyrgyzstan",
+    "countryCode": "+996",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Laos",
+    "countryCode": "+856",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Latvia",
+    "countryCode": "+371",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Lebanon",
+    "countryCode": "+961",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Lesotho",
+    "countryCode": "+266",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Liberia",
+    "countryCode": "+231",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Libya",
+    "countryCode": "+218",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Liechtenstein",
+    "countryCode": "+423",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Lithuania",
+    "countryCode": "+370",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Luxembourg",
+    "countryCode": "+352",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Madagascar",
+    "countryCode": "+261",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Malawi",
+    "countryCode": "+265",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Malaysia",
+    "countryCode": "+60",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Maldives",
+    "countryCode": "+960",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Mali",
+    "countryCode": "+223",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Malta",
+    "countryCode": "+356",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Marshall Islands",
+    "countryCode": "+692",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Mauritania",
+    "countryCode": "+222",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Mauritius",
+    "countryCode": "+230",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Mexico",
+    "countryCode": "+52",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Micronesia",
+    "countryCode": "+691",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Moldova",
+    "countryCode": "+373",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Monaco",
+    "countryCode": "+377",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Mongolia",
+    "countryCode": "+976",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Montenegro",
+    "countryCode": "+382",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Morocco",
+    "countryCode": "+212",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Mozambique",
+    "countryCode": "+258",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Myanmar",
+    "countryCode": "+95",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Namibia",
+    "countryCode": "+264",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Nauru",
+    "countryCode": "+674",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Nepal",
+    "countryCode": "+977",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Netherlands",
+    "countryCode": "+31",
+    "phoneLength": 9,
+    "zipFormat": "#### ##"
+  },
+  {
+    "countryName": "New Zealand",
+    "countryCode": "+64",
+    "phoneLength": 9,
+    "zipFormat": "####"
+  },
+  {
+    "countryName": "Nicaragua",
+    "countryCode": "+505",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Niger",
+    "countryCode": "+227",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Nigeria",
+    "countryCode": "+234",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "North Korea",
+    "countryCode": "+850",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "North Macedonia",
+    "countryCode": "+389",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Norway",
+    "countryCode": "+47",
+    "phoneLength": 8,
+    "zipFormat": "####"
+  },
+  {
+    "countryName": "Oman",
+    "countryCode": "+968",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Pakistan",
+    "countryCode": "+92",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Palau",
+    "countryCode": "+680",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Palestine",
+    "countryCode": "+970",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Panama",
+    "countryCode": "+507",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Papua New Guinea",
+    "countryCode": "+675",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Paraguay",
+    "countryCode": "+595",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Peru",
+    "countryCode": "+51",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Philippines",
+    "countryCode": "+63",
+    "phoneLength": 10,
+    "zipFormat": "####"
+  },
+  {
+    "countryName": "Poland",
+    "countryCode": "+48",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Portugal",
+    "countryCode": "+351",
+    "phoneLength": 9,
+    "zipFormat": "####-###"
+  },
+  {
+    "countryName": "Qatar",
+    "countryCode": "+974",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Romania",
+    "countryCode": "+40",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Russia",
+    "countryCode": "+7",
+    "phoneLength": 10,
+    "zipFormat": "######"
+  },
+  {
+    "countryName": "Rwanda",
+    "countryCode": "+250",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Saint Kitts and Nevis",
+    "countryCode": "+1-869",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Saint Lucia",
+    "countryCode": "+1-758",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Saint Vincent and the Grenadines",
+    "countryCode": "+1-784",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Samoa",
+    "countryCode": "+685",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "San Marino",
+    "countryCode": "+378",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Sao Tome and Principe",
+    "countryCode": "+239",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Saudi Arabia",
+    "countryCode": "+966",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Senegal",
+    "countryCode": "+221",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Serbia",
+    "countryCode": "+381",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Seychelles",
+    "countryCode": "+248",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Sierra Leone",
+    "countryCode": "+232",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Singapore",
+    "countryCode": "+65",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Slovakia",
+    "countryCode": "+421",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Slovenia",
+    "countryCode": "+386",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Solomon Islands",
+    "countryCode": "+677",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Somalia",
+    "countryCode": "+252",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "South Africa",
+    "countryCode": "+27",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "South Korea",
+    "countryCode": "+82",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "South Sudan",
+    "countryCode": "+211",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Spain",
+    "countryCode": "+34",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Sri Lanka",
+    "countryCode": "+94",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Sudan",
+    "countryCode": "+249",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Suriname",
+    "countryCode": "+597",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Sweden",
+    "countryCode": "+46",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Switzerland",
+    "countryCode": "+41",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Syria",
+    "countryCode": "+963",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Taiwan",
+    "countryCode": "+886",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Tajikistan",
+    "countryCode": "+992",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Tanzania",
+    "countryCode": "+255",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Thailand",
+    "countryCode": "+66",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Timor-Leste",
+    "countryCode": "+670",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Togo",
+    "countryCode": "+228",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Tonga",
+    "countryCode": "+676",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Trinidad and Tobago",
+    "countryCode": "+1-868",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Tunisia",
+    "countryCode": "+216",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Turkey",
+    "countryCode": "+90",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Turkmenistan",
+    "countryCode": "+993",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Tuvalu",
+    "countryCode": "+688",
+    "phoneLength": 5,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Uganda",
+    "countryCode": "+256",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Ukraine",
+    "countryCode": "+380",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "United Arab Emirates",
+    "countryCode": "+971",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "United Kingdom",
+    "countryCode": "+44",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "United States",
+    "countryCode": "+1",
+    "phoneLength": 10,
+    "zipFormat": "#####-####"
+  },
+  {
+    "countryName": "Uruguay",
+    "countryCode": "+598",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Uzbekistan",
+    "countryCode": "+998",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Vanuatu",
+    "countryCode": "+678",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Vatican City",
+    "countryCode": "+379",
+    "phoneLength": 6,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Venezuela",
+    "countryCode": "+58",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Vietnam",
+    "countryCode": "+84",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Yemen",
+    "countryCode": "+967",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Zambia",
+    "countryCode": "+260",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Zimbabwe",
+    "countryCode": "+263",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Åland Islands",
+    "countryCode": "+358",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Bermuda",
+    "countryCode": "+1-441",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Bouvet Island",
+    "countryCode": "+47",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "British Indian Ocean Territory",
+    "countryCode": "+246",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Cabo Verde",
+    "countryCode": "+238",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Caribbean Netherlands",
+    "countryCode": "+599",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Cayman Islands",
+    "countryCode": "+1-345",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Christmas Island",
+    "countryCode": "+61",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Cocos (Keeling) Islands",
+    "countryCode": "+61",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Cook Islands",
+    "countryCode": "+682",
+    "phoneLength": 5,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Curacao",
+    "countryCode": "+599",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Djibouti",
+    "countryCode": "+253",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Falkland Islands",
+    "countryCode": "+500",
+    "phoneLength": 5,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Faroe Islands",
+    "countryCode": "+298",
+    "phoneLength": 6,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "French Guiana",
+    "countryCode": "+594",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "French Polynesia",
+    "countryCode": "+689",
+    "phoneLength": 6,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "French Southern Territories",
+    "countryCode": "+262",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Greenland",
+    "countryCode": "+299",
+    "phoneLength": 6,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Guadeloupe",
+    "countryCode": "+590",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Guam",
+    "countryCode": "+1-671",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Guernsey",
+    "countryCode": "+44",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Isle of Man",
+    "countryCode": "+44",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Jersey",
+    "countryCode": "+44",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Kiribati",
+    "countryCode": "+686",
+    "phoneLength": 5,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Macau",
+    "countryCode": "+853",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Montserrat",
+    "countryCode": "+1-664",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Niue",
+    "countryCode": "+683",
+    "phoneLength": 4,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Norfolk Island",
+    "countryCode": "+672",
+    "phoneLength": 6,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Northern Mariana Islands",
+    "countryCode": "+1-670",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Pitcairn Islands",
+    "countryCode": "+64",
+    "phoneLength": 6,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Réunion",
+    "countryCode": "+262",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Saint Barthélemy",
+    "countryCode": "+590",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Saint Helena, Ascension and Tristan da Cunha",
+    "countryCode": "+290",
+    "phoneLength": 5,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Saint Martin (French part)",
+    "countryCode": "+590",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Saint Pierre and Miquelon",
+    "countryCode": "+508",
+    "phoneLength": 6,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Svalbard and Jan Mayen",
+    "countryCode": "+47",
+    "phoneLength": 8,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Tokelau",
+    "countryCode": "+690",
+    "phoneLength": 5,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Turks and Caicos Islands",
+    "countryCode": "+1-649",
+    "phoneLength": 7,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "United States Minor Outlying Islands",
+    "countryCode": "+1",
+    "phoneLength": 10,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Wallis and Futuna",
+    "countryCode": "+681",
+    "phoneLength": 6,
+    "zipFormat": "#####"
+  },
+  {
+    "countryName": "Western Sahara",
+    "countryCode": "+212",
+    "phoneLength": 9,
+    "zipFormat": "#####"
+  }
+]

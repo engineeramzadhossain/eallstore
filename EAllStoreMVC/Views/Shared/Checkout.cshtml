@@ -1,0 +1,501 @@
+﻿@model EAllStoreMVC.Models.CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/checkout.css" />
+}
+
+<div class="checkout-page container py-4">
+
+    <!-- Header & Back to Cart -->
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="m-0">Checkout</h2>
+        <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Cart", "Cart")">
+            ← Back to Cart
+        </a>
+    </div>
+
+    <!-- Progress Bar -->
+    <ol id="co-progress" class="co-progress" data-current-step="1" aria-label="Checkout progress">
+        <li data-step="1" class="active"><span>Account</span></li>
+        <li data-step="2"><span>Shipping Address</span></li>
+        <li data-step="3"><span>Shipping Method</span></li>
+        <li data-step="4"><span>Payment</span></li>
+        <li data-step="5"><span>Review</span></li>
+    </ol>
+
+    <!-- Main Checkout Wrapper -->
+    <div class="checkout-grid-wrapper d-flex gap-3 flex-wrap">
+
+        <!-- LEFT: Form / Steps -->
+        <div class="co-left flex-grow-1">
+            <form id="checkout-form" novalidate>
+
+                <!-- STEP 1: Account -->
+                @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+
+                <section class="co-step" data-step="1" aria-labelledby="step1-title">
+                    <h3 id="step1-title" class="co-step-title">Account</h3>
+                    <div class="co-panel">
+                        @if (Model.IsAuthenticated)
+                        {
+                            <div class="row g-3">
+                                <!-- Full Name -->
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name</label>
+                                    <input asp-for="UserName" class="form-control"
+                                           placeholder="Enter your full name"
+                                           value="@Model.UserName" required />
+                                    <span asp-validation-for="UserName" class="text-danger"></span>
+                                </div>
+
+                                <!-- Email (always readonly) -->
+                                <div class="col-md-6">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" name="Email" class="form-control" value="@Model.Email" readonly />
+                                </div>
+                            </div>
+
+                            <p class="text-muted small mt-2">
+                                You’re signed in. Continue to Shipping Address.
+                            </p>
+
+                            <a asp-controller="Account" asp-action="Logout" class="btn btn-sm btn-outline-danger mt-2">
+                                Logout
+                            </a>
+                        }
+                        else
+                        {
+                            var session = HttpContextAccessor.HttpContext.Session;
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="guest_name" class="form-label">Full name</label>
+                                    <input id="guest_name" name="GuestName" class="form-control" autocomplete="name"
+                                           value="@(session.GetString("GuestShipFullName") ?? "")" required />
+                                    <span class="text-danger small" id="guestNameError"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="guest_email" class="form-label">Email</label>
+                                    <input id="guest_email" name="GuestEmail" type="email" class="form-control" autocomplete="email"
+                                           value="@(session.GetString("GuestEmail") ?? "")" required />
+                                    <span class="text-danger small" id="guestEmailError"></span>
+                                </div>
+                            </div>
+
+                            <div class="text-center my-3">
+                                <span class="text-muted">— OR —</span>
+                            </div>
+
+                            <div class="d-flex gap-2 flex-wrap">
+                                <a asp-controller="Account" asp-action="Login"
+                                   asp-route-returnurl="@Url.Action("Index", "Checkout")"
+                                   class="btn btn-primary flex-fill">
+                                    Sign In
+                                </a>
+                                <a asp-controller="Account" asp-action="Register"
+                                   asp-route-returnurl="@Url.Action("Index", "Checkout")"
+                                   class="btn btn-outline-primary flex-fill">
+                                    Register
+                                </a>
+                            </div>
+
+                            <div class="co-tip mt-3">
+                                <span>Tip:</span> You can continue as guest, but signing in saves your addresses and payment options.
+                            </div>
+                        }
+                    </div>
+                </section>
+
+
+
+                
+
+
+
+                <!-- STEP 2: Shipping Address -->
+                <section class="co-step" data-step="2" aria-labelledby="step2-title">
+                    <h3 id="step2-title" class="co-step-title">Shipping Address</h3>
+
+                    <!-- Saved Addresses -->
+                    <div class="co-panel mb-3">
+                        @if (Model.SavedAddresses != null && Model.SavedAddresses.Any())
+                        {
+                            <label class="form-label">Saved addresses</label>
+                            <div class="list-group" id="saved-addresses">
+                                @foreach (var a in Model.SavedAddresses)
+                                {
+                                    var jsonData = System.Text.Json.JsonSerializer.Serialize(a);
+                                    <label class="list-group-item d-flex justify-content-between align-items-start" data-address='@Html.Raw(jsonData)'>
+                                        <div>
+                                            <input class="form-check-input me-2" type="radio" name="SavedAddressId" value="@a.Id" />
+                                            <strong>@a.FullName</strong> — @a.Address1, @a.City, @a.State, @a.PostalCode, @a.Country
+                                        </div>
+                                        <span class="badge bg-light text-dark">@a.Phone</span>
+                                    </label>
+                                }
+                            </div>
+                            <div class="text-muted small mt-2">Or enter a new address below.</div>
+                        }
+                    </div>
+
+                    <!-- Manual Address Entry with Map -->
+                    <div class="co-panel">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="ShipFullName" class="form-label"></label>
+                                <input asp-for="ShipFullName" class="form-control"
+                                       value="@(
+                                       !string.IsNullOrEmpty(Model.IsAuthenticated ? Model.UserName : Model.GuestName)
+                                           ? (Model.IsAuthenticated ? Model.UserName : Model.GuestName)
+                                           : Model.SavedAddresses?.FirstOrDefault()?.FullName
+                      )"
+                                       placeholder="Enter recipient full name"
+                                       autocomplete="name" />
+                                <span asp-validation-for="ShipFullName" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="ship_country" class="form-label">Country</label>
+                                <select id="ship_country" name="ShipCountry" class="form-select" autocomplete="country-name">
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="ship_phone" class="form-label">Phone</label>
+                                <input id="ship_phone" name="ShipPhone" class="form-control" inputmode="tel" autocomplete="tel"
+                                       value="@Model.SavedAddresses?.FirstOrDefault()?.Phone" />
+                            </div>
+                            <div class="col-md-6 d-flex align-items-end">
+                                <button type="button" id="btn-use-location" class="btn btn-outline-primary w-100">
+                                    Use My Current Location
+                                </button>
+                                <input type="hidden" id="ship_lat" name="ShipLatitude" />
+                                <input type="hidden" id="ship_lng" name="ShipLongitude" />
+                            </div>
+                            <div class="col-12">
+                                <label for="ship_address1" class="form-label">Address line 1</label>
+                                <input id="ship_address1" name="ShipAddress1" class="form-control"
+                                       autocomplete="address-line1" placeholder="Street address, house number"
+                                       value="@Model.SavedAddresses?.FirstOrDefault()?.Address1" />
+
+                                <label for="ship_address2" class="form-label mt-2">Address line 2 (optional)</label>
+                                <input id="ship_address2" name="ShipAddress2" class="form-control"
+                                       autocomplete="address-line2" placeholder="Apt 4B, Floor 2, Suite, etc."
+                                       value="@Model.SavedAddresses?.FirstOrDefault()?.Address2" />
+                            </div>
+                            <div class="col-md-4">
+                                <label for="ship_city" class="form-label">City</label>
+                                <input id="ship_city" name="ShipCity" class="form-control" autocomplete="address-level2"
+                                       value="@Model.SavedAddresses?.FirstOrDefault()?.City" />
+                            </div>
+                            <div class="col-md-4">
+                                <label for="ship_county" class="form-label">County</label>
+                                <input id="ship_county" name="ShipCounty" class="form-control" autocomplete="address-level3"
+                                       value="@Model.SavedAddresses?.FirstOrDefault()?.County" />
+                            </div>
+                            <div class="col-md-4">
+                                <label for="ship_state" class="form-label">State/Region</label>
+                                <input id="ship_state" name="ShipState" class="form-control" autocomplete="address-level1"
+                                       value="@Model.SavedAddresses?.FirstOrDefault()?.State" />
+                            </div>
+                            <div class="col-md-4">
+                                <label for="ship_postal" class="form-label">Postal code</label>
+                                <input id="ship_postal" name="ShipPostalCode" class="form-control" autocomplete="postal-code"
+                                       value="@Model.SavedAddresses?.FirstOrDefault()?.PostalCode" />
+                            </div>
+                            <div class="col-12 mt-3">
+                                <div id="map-preview" class="map-preview"></div>
+                                <small class="text-muted">Drag the marker to adjust your address or click “Use My Current Location”.</small>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STEP 3: Shipping Method -->
+                <section class="co-step" data-step="3" aria-labelledby="step3-title">
+                    <h3 id="step3-title" class="co-step-title">Shipping Method</h3>
+                    <div class="co-panel co-ship-options" id="shipping-options">
+                        <label class="ship-option">
+                            <input type="radio" name="ShippingOption" value="standard" data-price="0" checked />
+                            <div><strong>Standard</strong> <span class="text-muted">3–5 business days</span></div>
+                            <div class="price">Free</div>
+                        </label>
+                        <label class="ship-option">
+                            <input type="radio" name="ShippingOption" value="expedited" data-price="9.99" />
+                            <div><strong>Expedited</strong> <span class="text-muted">2 business days</span></div>
+                            <div class="price">$9.99</div>
+                        </label>
+                        <label class="ship-option">
+                            <input type="radio" name="ShippingOption" value="overnight" data-price="19.99" />
+                            <div><strong>Overnight</strong> <span class="text-muted">Next day</span></div>
+                            <div class="price">$19.99</div>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- STEP 4: Payment -->
+                <section class="co-step" data-step="4" aria-labelledby="step4-title">
+                    <h3 id="step4-title" class="co-step-title">Payment</h3>
+                    <div class="co-panel">
+                        <div class="pay-methods" id="pay-methods">
+                            <label class="pay-option">
+                                <input type="radio" name="PaymentMethod" value="card" checked />
+                                <span>Credit / Debit Card</span>
+                            </label>
+                            <label class="pay-option">
+                                <input type="radio" name="PaymentMethod" value="paypal" />
+                                <span>PayPal</span>
+                            </label>
+                            <label class="pay-option">
+                                <input type="radio" name="PaymentMethod" value="cod" />
+                                <span>Cash on Delivery</span>
+                            </label>
+                        </div>
+                        <div id="pay-card-panel" class="d-flex flex-wrap align-items-end gap-3 mt-1">
+
+                            <!-- Card number -->
+                            <div>
+                                <label for="card_number" class="form-label">Card number</label>
+                                <input id="card_number" class="form-control"
+                                       inputmode="numeric" autocomplete="cc-number"
+                                       placeholder="xxxx xxxx xxxx xxxx"
+                                       style="min-width: 170px;" />
+                            </div>
+
+                            <!-- Name on card (flex-fill to expand) -->
+                            <div class="flex-fill">
+                                <label for="card_name" class="form-label">Name on card</label>
+                                <input id="card_name" class="form-control" autocomplete="cc-name"
+                                       placeholder="John Doe" />
+                            </div>
+
+                            <!-- Expiry -->
+                            <div>
+                                <label for="card_exp" class="form-label">Expiry</label>
+                                <input id="card_exp" class="form-control"
+                                       inputmode="numeric" autocomplete="cc-exp"
+                                       placeholder="MM/YY"
+                                       style="max-width: 80px;" />
+                            </div>
+
+                            <!-- CVV -->
+                            <div>
+                                <label for="card_cvv" class="form-label">CVV</label>
+                                <input id="card_cvv" class="form-control"
+                                       inputmode="numeric" autocomplete="cc-csc"
+                                       placeholder="123"
+                                       style="max-width: 70px;" />
+                            </div>
+
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- STEP 5: Review -->
+                <section class="co-step" data-step="5" aria-labelledby="step5-title">
+                    <h3 id="step5-title" class="co-step-title">Review & Confirm</h3>
+                    <div class="co-panel review-panel p-3">
+
+                        <!-- Cart Items -->
+                        <ul class="co-review-items mb-3">
+                            @foreach (var item in Model.Cart.CartItems)
+                            {
+                                <li class="review-item d-flex align-items-center p-2 mb-2 rounded shadow-sm">
+                                    <img src="@item.ImageUrl" alt="@item.ProductName" class="review-thumb me-3" />
+                                    <div class="ri-info flex-grow-1">
+                                        <div class="ri-name fw-semibold">@item.ProductName</div>
+                                        <div class="ri-meta text-muted small">Qty: @item.Quantity</div>
+                                    </div>
+                                    <div class="ri-price fw-bold">$@(item.Price* item.Quantity)</div>
+                                </li>
+                            }
+                        </ul>
+
+                        <!-- Shipping Details -->
+                        <div class="review-shipping p-3 mb-3 border rounded">
+                            <h5 class="fw-semibold mb-2">Shipping Details</h5>
+                            <p class="mb-0">
+                                <strong>Name:</strong> <span id="review_name">@(!string.IsNullOrEmpty(Model.ShipFullName) ? Model.ShipFullName : "No name entered")</span><br />
+                                <strong>Address:</strong>
+                                <span id="review_address">
+                                    @{
+                                        var parts = new List<string>();
+                                        if (!string.IsNullOrEmpty(Model.ShipAddress1)) parts.Add(Model.ShipAddress1);
+                                        if (!string.IsNullOrEmpty(Model.ShipAddress2)) parts.Add(Model.ShipAddress2);
+                                        if (!string.IsNullOrEmpty(Model.ShipCity)) parts.Add(Model.ShipCity);
+                                        if (!string.IsNullOrEmpty(Model.ShipState)) parts.Add(Model.ShipState);
+                                        if (!string.IsNullOrEmpty(Model.ShipPostalCode)) parts.Add(Model.ShipPostalCode);
+                                        if (!string.IsNullOrEmpty(Model.ShipCountry)) parts.Add(Model.ShipCountry);
+
+                                        @string.Join(", ", parts)
+                                    }
+                                </span><br />
+                                <strong>Phone:</strong> <span id="review_phone">@(!string.IsNullOrEmpty(Model.ShipPhone) ? Model.ShipPhone : "No phone entered")</span>
+                            </p>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="review-payment p-3 mb-3 border rounded">
+                            <h5 class="fw-semibold mb-2">Payment Method</h5>
+                            <p class="mb-0">
+                                <strong>Method:</strong> <span id="review_payment">@(!string.IsNullOrEmpty(Model.PaymentMethod) ? Model.PaymentMethod : "No payment method selected")</span>
+                            </p>
+                        </div>
+
+                    <!-- Promo / Coupon Section -->
+                        <!-- Promo / Coupon Section -->
+                        <div class="promo-section mt-3">
+                            <div class="input-group">
+                                <input asp-for="PromoCode"
+                                       class="form-control"
+                                       id="promoCodeInput"
+                                       placeholder="Enter promo code" />
+
+                                <button type="button"
+                                        class="btn btn-success"
+                                        id="applyPromoBtn">
+                                    Apply
+                                </button>
+                            </div>
+
+                            <!-- Single message placeholder -->
+                            <div id="promoMessage" class="mt-2 text-muted" style="display:none;"></div>
+
+                            <!-- Hidden input to store applied discount for backend -->
+                            <input type="hidden" id="appliedDiscount" name="Cart.PromoDiscount" value="0" />
+
+                            <!-- Validation errors if needed -->
+                            <span asp-validation-for="PromoCode" class="text-danger"></span>
+                        </div>
+
+
+
+                        <!-- Terms & Conditions -->
+                        <div class="form-check mt-3">
+                            <input class="form-check-input" type="checkbox" id="agreeTerms" />
+                            <label class="form-check-label fw-semibold" for="agreeTerms">
+                                I agree to the <a href="#">Terms & Conditions</a>.
+                            </label>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Navigation Buttons -->
+                <div class="co-nav">
+                    <button type="button" id="btn-prev" class="btn btn-light">Back</button>
+                    <button type="button" id="btn-next" class="btn btn-primary">Next</button>
+                    <button type="button" id="btn-place-order" class="btn btn-success d-none">Place Order</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- RIGHT: Order Summary -->
+        <aside class="co-right flex-shrink-0">
+            <div class="summary-card">
+                <h4 class="summary-title">Order Summary</h4>
+
+                <!-- Cart Items -->
+                <div class="summary-items">
+                    @foreach (var item in Model.Cart.CartItems)
+                    {
+                        <div class="summary-line d-flex justify-content-between">
+                            <div class="summary-item-name">@item.ProductName</div>
+                            <div class="summary-item-qty">x @item.Quantity</div>
+                            <div class="summary-item-price text-end">$@(item.Price* item.Quantity)</div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Subtotals and Totals -->
+                <div class="summary-row d-flex justify-content-between">
+                    <span>Subtotal</span>
+                    <strong id="subtotalValue">$@Model.Cart.TotalPrice.ToString("0.00")</strong>
+                    <input type="hidden" id="Cart_TotalPrice" name="Cart.TotalPrice" value="@Model.Cart.TotalPrice" />
+                </div>
+
+                <div class="summary-row d-flex justify-content-between">
+                    <span>Discounted Subtotal</span>
+                    <strong id="subtotalDValue">$@Model.Cart.TotalDPrice.ToString("0.00")</strong>
+                    <input type="hidden" id="Cart_TotalDPrice" name="Cart.TotalDPrice" value="@Model.Cart.TotalDPrice" />
+                </div>
+
+                <div class="summary-row d-flex justify-content-between">
+                    <span>Shipping</span>
+                    <strong id="shipping">$@Model.ShippingAmount.ToString("0.00")</strong>
+                    <input type="hidden" id="selectedShipping" name="Cart.ShippingAmount" value="0" />
+                    <input type="hidden" id="shipCountry" value="@Model.ShipCountry" />
+                </div>
+
+                <div class="summary-row d-flex justify-content-between">
+                    <span>Products Discount</span>
+                    <strong id="discountValue">-$@Model.Cart.Save.ToString("0.00")</strong>
+                    <input type="hidden" name="Discount" value="@Model.Cart.Save" />
+                </div>
+
+                <!-- Promo Discount Row -->
+                <!-- Promo Discount Row (hidden by default) -->
+                <div class="summary-row d-flex justify-content-between" id="promoDiscountRow" style="display:none">
+                    <span>Promo Discount</span>
+                    <strong id="promoDiscountValue" class="text-end">-$0.00</strong>
+                    <input type="hidden" id="appliedDiscount" name="Cart.PromoDiscount" value="0" />
+                    <input type="hidden" id="GuestCartKey" name="GuestCartKey" value="@Model.GuestCartKey" />
+                </div>
+
+
+                <div class="summary-row d-flex justify-content-between">
+                    <span>Tax</span>
+                    <strong id="taxValue">$@Model.EstimatedTax.ToString("0.00")</strong>
+                    <input type="hidden" id="EstimatedTax" name="EstimatedTax" value="@Model.EstimatedTax" />
+                </div>
+
+                <div class="summary-total d-flex justify-content-between">
+                    <span>Total</span>
+                    <strong id="totalValue">$@Model.EstimatedTotal.ToString("0.00")</strong>
+                    <input type="hidden" id="EstimatedTotal" name="EstimatedTotal" value="@Model.EstimatedTotal" />
+                </div>
+
+                <div class="summary-row d-flex justify-content-between">
+                    <span>Total You Save</span>
+                    <strong id="totalSave">$@Model.TotalSave.ToString("0.00")</strong>
+                    <input type="hidden" id="TotalSave" name="TotalSave" value="0" />
+                </div>
+            </div>
+        </aside>
+
+
+
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // ===== Checkout URLs =====
+        window.checkoutUrls = {
+            CheckEmailExists: '@Url.Action("CheckEmailExists", "Checkout")',
+            login: '@Url.Action("Login", "Account")',
+            cart: '@Url.Action("Index", "Cart")'
+        };
+
+        // ===== Initialize cart data safely =====
+        window.CartItems = @(Model?.Cart?.CartItems != null
+                    ? Json.Serialize(Model.Cart.CartItems)
+                    : "[]"); // fallback to empty array
+
+    window.CartTotalPrice = @(Model?.Cart?.TotalPrice ?? 0);
+    window.CartSave = @(Model?.Cart?.Save ?? 0);
+
+        console.log("Cart initialized:", window.CartItems, window.CartTotalPrice, window.CartSave);
+    </script>
+
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDDPENcnpCSzxNl3jwrdL3YOojVZfPTb5g&libraries=places"></script>
+    <script src="~/js/checkout.js" defer></script>
+    <script src="~/js/PlaceOrder.js" defer></script>
+}
+
+

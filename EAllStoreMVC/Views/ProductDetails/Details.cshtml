@@ -1,0 +1,201 @@
+﻿@model EAllStoreMVC.Models.ProductDetailsViewModel
+@{
+    Layout = "_Layout";
+    var product = Model.Product;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/product-details.css" />   @* Related product cards *@
+ 
+}
+
+<div class="container product-details-container">
+    <div class="row g-4">
+        <!-- ===== Left: Images ===== -->
+        <div class="col-md-6">
+            <!-- Main Image -->
+            <div class="main-image-wrapper mb-3" role="img" aria-label="@product.Pname">
+                <img id="mainProductImage"
+                     src="@Url.Content($"~/AllImages/{product.Pimage ?? "no-image.png"}")"
+                     alt="@product.Pname"
+                     class="img-fluid rounded shadow-sm main-image" />
+            </div>
+
+            <!-- Thumbnails Row (scrollable if many) -->
+            <div class="thumbnail-images" role="list">
+                <img src="@Url.Content($"~/AllImages/{product.Pimage ?? "no-image.png"}")"
+                     alt="@product.Pname"
+                     class="thumbnail-img rounded border active"
+                     role="listitem" />
+
+                @if (Model.ProductImages != null)
+                {
+                    foreach (var img in Model.ProductImages)
+                    {
+                        <img src="@Url.Content($"~/AllImages/{img}")"
+                             alt="@product.Pname"
+                             class="thumbnail-img rounded border"
+                             role="listitem" />
+                    }
+                }
+            </div>
+        </div>
+
+        <!-- ===== Right: Product Info ===== -->
+        <div class="col-md-6 d-flex flex-column justify-content-between">
+            <div>
+                <!-- Title -->
+                <h1 class="product-title text-center">@product.Pname</h1>
+
+                <!-- Price -->
+                <!-- ===== Price ===== -->
+                <div class="price-section text-center">
+                    @if (product.Pprice.HasValue)
+                    {
+                        @* If discount exists and > 0, show original + discounted + badge *@
+                        @if (product.Discount.HasValue && product.Discount > 0 && product.DiscountedPrice > 0)
+                        {
+                            <span class="original-price text-decoration-line-through me-2">
+                                @product.Pprice.Value.ToString("C")
+                            </span>
+                            <span class="discounted-price fw-bold text-success me-2">
+                                @product.DiscountedPrice.ToString("C")
+                            </span>
+                            <span class="badge bg-success">
+                                Save @product.Discount.Value.ToString("0")%!
+                            </span>
+                        }
+                        else
+                        {
+                            @* No discount, show only the price *@
+                            <span class="discounted-price fw-bold">
+                                @product.Pprice.Value.ToString("C")
+                            </span>
+                        }
+                    }
+                    else
+                    {
+                        @* Price missing in database *@
+                        <span class="text-muted">Price not available</span>
+                    }
+                </div>
+
+
+
+
+
+
+
+
+                <!-- Stock -->
+                <div class="stock-status text-center">
+                    @if (product.Pquantity.HasValue && product.Pquantity > 0)
+                    {
+                        if (product.Pquantity <= 5)
+                        {
+                            <span class="text-danger fw-semibold">
+                                Only @product.Pquantity left — order soon!
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="text-success fw-semibold">In Stock</span>
+                        }
+                    }
+                    else
+                    {
+                        <span class="text-muted">Out of Stock</span>
+                    }
+                </div>
+
+                <!-- Quantity Selector -->
+                <div class="quantity-selector justify-content-center"
+                     role="group" aria-label="Quantity selector">
+                    <label for="quantityInput" class="form-label mb-0">Quantity:</label>
+                    <button type="button" class="btn btn-outline-secondary btn-qty-change"
+                            data-product-id="@product.ProductId" data-change="-1"
+                            aria-label="Decrease quantity">
+                        −
+                    </button>
+
+                    <span id="qty-@product.ProductId"
+                          class="qty-display"
+                          aria-live="polite"
+                          aria-atomic="true">
+                        @(Model.CartQuantities.ContainsKey(product.ProductId)
+                                                ? Model.CartQuantities[product.ProductId]
+                                                : 0)
+                    </span>
+
+                    <button type="button" class="btn btn-outline-success btn-qty-change"
+                            data-product-id="@product.ProductId" data-change="1"
+                            aria-label="Increase quantity">
+                        +
+                    </button>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons d-flex justify-content-center">
+                    <button id="addToCartBtn"
+                            class="btn btn-primary btn-lg me-3"
+                            aria-label="Add to cart">
+                        Add to Cart
+                    </button>
+                    <button id="buyNowBtn"
+                            class="btn btn-success btn-lg"
+                            aria-label="Buy now">
+                        Buy Now
+                    </button>
+                </div>
+
+                <!-- Description -->
+                <div class="product-short-description mt-4">
+                    <h4>Description</h4>
+                    <p>@(product.ProductCon ?? "No description available.")</p>
+                </div>
+            </div>
+
+            <!-- Specifications -->
+            <div class="product-specifications border-top pt-3 mt-3">
+                <h5>Specifications</h5>
+                <table class="table table-bordered table-sm">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Category</th>
+                            <td>@product.Pcategory</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Sell Method</th>
+                            <td>@product.SellMethod</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Price Per Unit</th>
+                            <td>@product.Ppunit</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Minimum Order Quantity</th>
+                            <td>@product.MinQunforOrder</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Related Products ===== -->
+    <div class="related-products mt-5">
+        <h3 class="text-center related-products-title">Related Products</h3>
+        <hr class="related-products-underline" />
+        <div id="relatedProductsContainer" aria-label="Related products">
+            @await Html.PartialAsync("_PartialProduct", new EAllStoreMVC.Models.IndexViewModel
+                        {
+                Products = Model.RelatedProducts,
+                        CartQuantities = Model.CartQuantities
+                        })
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/product-details.js"></script>
+}

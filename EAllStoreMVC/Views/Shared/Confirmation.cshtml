@@ -1,0 +1,63 @@
+﻿@model EAllStoreMVC.Models.OrderConfirmationViewModel
+
+<div class="container mt-5">
+    <h2>Thank you for your order!</h2>
+    <p>Order #: <strong>@Model.OrderId</strong></p>
+    <p>Customer: <strong>@Model.CustomerName</strong> | Email: <strong>@Model.CustomerEmail</strong></p>
+
+    <h4>Shipping Address</h4>
+    <p>
+        @Model.ShipFullName <br />
+        @Model.ShipAddress1 @Model.ShipAddress2 <br />
+        @Model.ShipCity, @Model.ShipState @Model.ShipPostalCode <br />
+        @Model.ShipCountry <br />
+        Phone: @Model.ShipPhone
+    </p>
+
+    <h4>Shipping & Payment</h4>
+    <p>Method: <strong>@Model.ShippingMethod</strong></p>
+    <p>Payment: <strong>@Model.PaymentMethod</strong></p>
+
+    <h4>Products</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.ImageUrl))
+                        {
+                            <img src="@item.ImageUrl" alt="@item.ProductName" width="60" />
+                        }
+                    </td>
+                    <td>@item.ProductName</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Price.ToString("C")</td>
+                    <td>@(item.Price* item.Quantity).ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4>Summary</h4>
+    <p>Subtotal: @Model.Subtotal.ToString("C")</p>
+    <p>Discount: -@Model.Discount.ToString("C")</p>
+    <p>Promo Discount: -@Model.PromoDiscount.ToString("C")</p>
+    <p>Shipping: @Model.Shipping.ToString("C")</p>
+    <p>Tax: @Model.Tax.ToString("C")</p>
+    <h4>Total: @Model.Total.ToString("C")</h4>
+
+    @if (!string.IsNullOrEmpty(Model.InvoicePdfPath))
+    {
+        <a href="@Model.InvoicePdfPath" class="btn btn-primary mt-3" target="_blank">Download Invoice PDF</a>
+    }
+</div>

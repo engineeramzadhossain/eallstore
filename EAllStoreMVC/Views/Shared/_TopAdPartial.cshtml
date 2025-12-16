@@ -1,0 +1,33 @@
+﻿@*
+
+@model List<EAllStoreMVC.Models.GoogleAdsT>
+
+<div class="ad-top">
+    @if (Model == null || !Model.Any())
+    {
+        <p>No products found.</p>
+    }
+    else
+    {
+        <div id="productGrid" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.5rem;">
+            @foreach (var alliproduct in Model)
+            {
+                <div class="card">
+                    <!-- Image links to product -->
+                    <a href="@alliproduct.PredirectionLink" target="_blank">
+                        <img src="~/GoogleImage/@alliproduct.Pimage" alt="Ad Image" class="card-img-top" />
+
+                    </a>
+                    <div class="card-body">
+                     
+                        <!-- Button links to product -->
+                        <a href="@alliproduct.PredirectionLink" target="_blank" class="shop-now-btn add-to-cart-btn" data-pid="@alliproduct.Pid">
+                            Shop Now
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+*@

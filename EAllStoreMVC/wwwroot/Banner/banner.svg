@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 250" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Banner with slogan and couple ordering online illustration holding phone together">
+  <!-- Background -->
+  <rect width="1920" height="250" fill="#bde4bd"></rect>
+
+  <!-- Left: Couple ordering online -->
+  <g transform="translate(80, 40)" aria-label="Couple ordering online illustration" role="img">
+    <!-- Boy Head -->
+    <circle cx="60" cy="70" r="30" fill="#2b4a1d"></circle>
+    <!-- Boy Eyes -->
+    <circle cx="50" cy="65" r="5" fill="#fff"></circle>
+    <circle cx="70" cy="65" r="5" fill="#fff"></circle>
+    <circle cx="50" cy="65" r="2" fill="#2b4a1d"></circle>
+    <circle cx="70" cy="65" r="2" fill="#2b4a1d"></circle>
+    <!-- Boy Smile -->
+    <path d="M45 85 Q60 95 75 85" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"></path>
+    <!-- Boy Body -->
+    <rect x="40" y="100" width="40" height="90" fill="#4f7942" rx="12" ry="12"></rect>
+    <!-- Boy Left Arm holding phone left side -->
+    <rect x="75" y="110" width="15" height="35" fill="#4f7942" rx="8" ry="8"></rect>
+    <!-- Boy Right Arm (relaxed) -->
+    <rect x="75" y="110" width="20" height="20" fill="#4f7942" rx="8" ry="8"></rect>
+
+    <!-- Girl Head -->
+    <circle cx="140" cy="60" r="28" fill="#2b4a1d"></circle>
+    <!-- Girl Eyes -->
+    <circle cx="130" cy="55" r="5" fill="#fff"></circle>
+    <circle cx="150" cy="55" r="5" fill="#fff"></circle>
+    <circle cx="130" cy="55" r="2" fill="#2b4a1d"></circle>
+    <circle cx="150" cy="55" r="2" fill="#2b4a1d"></circle>
+    <!-- Girl Smile -->
+    <path d="M125 75 Q140 85 155 75" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"></path>
+    <!-- Girl Body -->
+    <rect x="125" y="90" width="40" height="100" fill="#7db46c" rx="15" ry="15"></rect>
+    <!-- Girl Left Arm (relaxed) -->
+    <rect x="100" y="110" width="25" height="20" fill="#7db46c" rx="8" ry="8"></rect>
+    <!-- Girl Right Arm holding phone right side -->
+    <rect x="140" y="110" width="15" height="35" fill="#7db46c" rx="8" ry="8"></rect>
+
+    <!-- Smaller Phone held in middle by both arms -->
+    <rect x="90" y="125" width="30" height="50" fill="#1a3311" rx="6" ry="6"></rect>
+    <rect x="93" y="130" width="24" height="40" fill="#a4c18c" rx="4" ry="4"></rect>
+  </g>
+
+  <!-- Center: Slogan text -->
+  <text id="slogan" x="960" y="115" fill="#2b4a1d" font-family="Poppins, sans-serif" font-weight="600" font-size="42" text-anchor="middle" dominant-baseline="middle">
+    Everything You Need, All in One Place!
+  </text>
+
+  <!-- Right side: E ALL STORE logo text -->
+  <text x="1860" y="125" fill="#2b4a1d" font-family="Poppins, sans-serif" font-weight="700" font-size="44" text-anchor="end" dominant-baseline="middle">
+    E ALL STORE
+  </text>
+</svg>

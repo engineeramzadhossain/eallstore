@@ -1,0 +1,31 @@
+﻿@using EAllStoreMVC.Data
+@model List<WalmartAdsR>
+
+<div class="ad-right">
+    <h5> Walmart </h5>
+    @if (Model == null || !Model.Any())
+    {
+        <p>No products found.</p>
+    }
+    else
+    {
+        <!-- Show 1 ad per row -->
+        <div id="adLeftGrid" style="display: grid; grid-template-columns: 1fr; gap: 1.5rem;">
+            @foreach (var alliproduct in Model)
+            {
+                <div class="card">
+                    <!-- Image links to product -->
+                    <a href="@alliproduct.PredirectionLink" target="_blank">
+                        <img src="~/WalmartImage/@alliproduct.Pimage" alt="Ad Image" class="card-img-top" />
+                    </a>
+                    <div class="card-body text-center">
+                        <!-- Optional: Add a short label or just the button -->
+                        <a href="@alliproduct.PredirectionLink" target="_blank" class="shop-now-btn add-to-cart-btn" data-pid="@alliproduct.Pid">
+                            Shop Now
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

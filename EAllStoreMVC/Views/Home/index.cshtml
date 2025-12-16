@@ -1,0 +1,11 @@
+﻿@model EAllStoreMVC.Models.IndexViewModel
+@{
+    ViewData["Title"] = "Home";
+    Layout = "_Layout";
+}
+
+@await Html.PartialAsync("_MainContentWrapperPartial", Model)
+
+@section Scripts {
+    <script src="~/js/cart-update.js"></script>
+}

@@ -1,0 +1,107 @@
+﻿@model EAllStoreMVC.Models.IndexViewModel
+@using EAllStoreMVC.Models
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+
+<!-- ===== Banner ===== -->
+<div class="banner text-center bg-light border-bottom">
+    <img src="@Url.Content("~/banner/banner.svg")" alt="Sale Banner" class="img-fluid banner-img" />
+</div>
+
+<!-- ===== Announcement Ticker ===== -->
+<div class="ticker">
+    <div class="ticker-track">
+        <span class="ticker-text">Free delivery on orders over BDT 500 • Cash on delivery • Easy returns! &nbsp;</span>
+        <span class="ticker-text">Free delivery on orders over BDT 500 • Cash on delivery • Easy returns! &nbsp;</span>
+    </div>
+</div>
+
+<!-- ===== Header with Search ===== -->
+<header class="header-top sticky-top">
+    <div class="container py-2">
+        <div class="row align-items-center g-3 flex-wrap">
+            <!-- Logo -->
+            <div class="col-12 col-lg-2 text-lg-start text-center">
+                <a href="@Url.Action("Index", "Home")" class="fw-bold fs-4 text-white text-decoration-none">E ALL STORE</a>
+            </div>
+
+            <!-- Search Bar + Category Select -->
+            <div class="col-12 col-lg-6">
+                <div class="d-flex flex-column flex-md-row align-items-stretch gap-2">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search products..." aria-label="Search products" />
+                    <div class="d-flex flex-fill gap-2">
+                        <select id="categorySelect" class="form-select">
+                            <option value="">All Categories</option>
+                            @if (Model?.Categories != null)
+                            {
+                                foreach (var category in Model.Categories)
+                                {
+                                    <option value="@category.CategoryId">@category.CategoryName</option>
+                                }
+                            }
+                        </select>
+                        <button id="clearBtn" class="btn btn-success">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account / Cart -->
+            <div class="col-12 col-lg-4">
+                <div class="d-flex justify-content-end flex-wrap gap-3 align-items-center">
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <form method="post" asp-controller="Account" asp-action="Logout" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-link text-white text-decoration-none d-flex align-items-center gap-1">
+                                <ion-icon name="log-out-outline"></ion-icon> <span>Logout</span>
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Login", "Account")" class="text-white text-decoration-none d-flex align-items-center gap-1">
+                            <ion-icon name="log-in-outline"></ion-icon> <span>Login</span>
+                        </a>
+                        <a href="@Url.Action("Register", "Account")" class="text-white text-decoration-none d-flex align-items-center gap-1">
+                            <ion-icon name="person-add-outline"></ion-icon> <span>Register</span>
+                        </a>
+                    }
+
+                    <a href="@Url.Action("Cart", "Cart")" class="text-white position-relative d-flex align-items-center gap-1">
+                        <ion-icon name="cart-outline" size="large"></ion-icon>
+                        <span id="cart-count" class="cart-count position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display:none;">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ===== Ads + Content ===== -->
+<div class="ad-container-wrapper">
+    <div class="ad-top">
+        @await Html.PartialAsync("_TopAdPartial", Model?.GoogleAds)
+    </div>
+
+    <div class="ad-main-body">
+        <div class="ad-left">
+            @await Html.PartialAsync("_LeftAdPartial", Model?.AmazonAds)
+        </div>
+
+        <main class="main-content-area">
+            <div id="productContainer">
+                @await Html.PartialAsync("_PartialProduct", Model)
+            </div>
+        </main>
+
+        <div class="ad-right">
+            @await Html.PartialAsync("_RightAdPartial", Model?.WalmartAds)
+        </div>
+    </div>
+
+    <div class="ad-bottom">
+        @await Html.PartialAsync("_BottomAdPartial", Model?.AliExpressAds)
+    </div>
+</div>
+
+

@@ -1,0 +1,122 @@
+﻿@model EAllStoreMVC.Models.CartViewModel
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Your Cart";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/cart.css" />
+}
+
+<div class="cart-container">
+    <h2 class="cart-title">Shopping Cart</h2>
+
+    <!-- Cart Header with Remove All -->
+    <div class="cart-header d-flex justify-content-between align-items-center mb-3">
+        <span>@Model.CartItems.Count item(s) in your cart</span>
+
+        @if (Model.CartItems.Any())
+        {
+            <button id="btn-remove-all" class="btn btn-outline-danger btn-sm">
+                <i class="bi bi-trash"></i> Remove All
+            </button>
+        }
+    </div>
+
+    @if (!Model.CartItems.Any())
+    {
+        <div class="cart-empty text-center">
+            <p>Your cart is empty.</p>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-primary mt-2">Continue Shopping</a>
+        </div>
+    }
+    else
+    {
+        <div class="cart-items">
+            @foreach (var item in Model.CartItems)
+            {
+                <div class="cart-item d-flex align-items-center mb-3">
+                    <img src="@item.ImageUrl" alt="@item.ProductName" class="cart-item-image me-3" />
+
+                    <div class="cart-item-details flex-grow-1">
+                        <h5 class="cart-item-name">@item.ProductName</h5>
+
+                        <!-- Price & Discount -->
+                        @if (item.Price != item.DiscountedPrice)
+                        {
+                            <p class="cart-item-price"
+                               data-price="@item.Price"
+                               data-discounted-price="@item.DiscountedPrice">
+                                <span class="text-muted text-decoration-line-through small">
+                                    $@item.Price.ToString("0.00")
+                                </span>
+                                <span class="fw-bold text-success ms-2">
+                                    $@item.DiscountedPrice.ToString("0.00")
+                                </span>
+                            </p>
+                        }
+                        else
+                        {
+                            <p class="cart-item-price">
+                                $@item.Price.ToString("0.00")
+                            </p>
+                        }
+
+                        <!-- Quantity Control -->
+                        <div class="cart-item-qty d-flex align-items-center mt-2">
+                            <button class="btn btn-sm btn-light btn-qty-change me-2" data-change="-1" data-product-id="@item.ProductId">−</button>
+                            <span id="qty-@item.ProductId">@item.Quantity</span>
+                            <button class="btn btn-sm btn-light btn-qty-change ms-2" data-change="1" data-product-id="@item.ProductId">+</button>
+                        </div>
+
+                        <!-- Remove Button -->
+                        <button class="btn btn-sm btn-outline-danger btn-remove-item mt-2" data-product-id="@item.ProductId">
+                            Remove
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Cart Summary -->
+        <div class="cart-summary card shadow-sm mt-4">
+            <div class="card-body">
+                <h4 class="mb-3">Order Summary</h4>
+
+                <p id="total-products">
+                    <strong>Total Products:</strong> @Model.TotalQuantity
+                </p>
+
+                <p id="total-price">
+                    <strong>Original Price:</strong>
+                    <span class="text-muted text-decoration-line-through">
+                        $@Model.TotalPrice.ToString("0.00")
+                    </span>
+                </p>
+
+                <p id="discounted-price">
+                    <strong>Discounted Price:</strong>
+                    <span class="fw-bold text-success">
+                        $@Model.TotalDPrice.ToString("0.00")
+                    </span>
+                </p>
+
+                @if (Model.Save > 0)
+                {
+                    <p id="savings" class="text-danger">
+                        <strong>You Save:</strong> $@Model.Save.ToString("0.00")
+                    </p>
+                }
+
+                <a asp-controller="Checkout" asp-action="Index" class="btn btn-success w-100 mt-3">
+                    Proceed to Checkout
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/js/cart.js"></script>
+}
